@@ -10,7 +10,12 @@ const setupSwagger = (app) => {
     res.json(swaggerSpec);
   });
 
+  app.get("/api/swagger.json", (req, res) => {
+    res.json(swaggerSpec);
+  });
+
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+  app.use("/api/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 };
 
 module.exports = { setupSwagger };
