@@ -84,6 +84,31 @@
 
 ## 4. API Endpoints
 
+### 4.0 System
+
+#### 4.0.1 Health Check
+
+- **Endpoint:** `GET /health`
+- **Headers:** None
+- **Success 200:**
+
+```json
+{
+  "data": {
+    "status": "ok",
+    "uptimeSec": 120,
+    "timestamp": "2026-05-08T10:00:00Z"
+  }
+}
+```
+
+- **Errors:**
+  - **500:**
+
+```json
+{ "error": { "code": "INTERNAL_ERROR", "message": "Unexpected server error" } }
+```
+
 ### 4.1 Auth
 
 #### 4.1.1 Register

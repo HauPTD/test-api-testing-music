@@ -34,6 +34,15 @@ const pickUpdate = (source, fields) => {
 };
 
 module.exports = {
+  health(req, res) {
+    return res.status(200).json({
+      data: {
+        status: "ok",
+        uptimeSec: Math.floor(process.uptime()),
+        timestamp: new Date().toISOString(),
+      },
+    });
+  },
   async register(req, res, next) {
     try {
       const { email, password, name, role } = req.body;

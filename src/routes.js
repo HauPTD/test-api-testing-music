@@ -19,6 +19,9 @@ const {
 
 const router = express.Router();
 
+// Health
+router.get("/health", controllers.health);
+
 // Auth
 router.post(
   "/auth/register",
